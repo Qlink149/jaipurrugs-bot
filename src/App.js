@@ -6,7 +6,21 @@ import { BOT_TEST_CASES, buildBotTestReport, evaluateBotTestCase } from './lib/b
 import './App.css';
 
 // Jaipur Rugs dashboard
-const API_URL = process.env.REACT_APP_BACKEND_URL || '';
+const CURRENT_BACKEND_URL = 'https://jaipurrugs-whatsapp-backend-2ljzze4kw-qlink149s-projects.vercel.app';
+const BACKEND_URL_ALIASES = {
+  'https://jr-bot-backend.vercel.app': CURRENT_BACKEND_URL,
+};
+
+function resolveApiUrl() {
+  const configured = (process.env.REACT_APP_BACKEND_URL || '').trim().replace(/\/+$/, '');
+  if (!configured) {
+    return CURRENT_BACKEND_URL;
+  }
+  return BACKEND_URL_ALIASES[configured] || configured;
+}
+
+const API_URL = resolveApiUrl();
+const WHATSAPP_NUMBER = process.env.REACT_APP_WHATSAPP_NUMBER || '+1 555 929 7806';
 const DASHBOARD_REFRESH_MS = 5000;
 const MAX_PRODUCT_IMAGE_BYTES = 4 * 1024 * 1024;
 const PRODUCT_PAGE_SIZE = 100;
@@ -1029,7 +1043,7 @@ function App() {
               <div className="config-info">
                 <div className="config-row">
                   <span>WhatsApp Number:</span>
-                  <span className="config-value">+1 555 929 7806</span>
+                  <span className="config-value">{WHATSAPP_NUMBER}</span>
                 </div>
                 <div className="config-row">
                   <span>Bot Status:</span>
