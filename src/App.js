@@ -1,14 +1,15 @@
 import React, { useState, useEffect, useRef, useEffectEvent } from 'react';
 import axios from 'axios';
-import { MessageSquare, Users, BarChart3, Send, Phone, RefreshCw, ChevronRight, Package, FileText, Upload, Save, Pencil, X, BookOpen, Wrench, ClipboardList, Search } from 'lucide-react';
+import { MessageSquare, Users, BarChart3, Send, Phone, RefreshCw, ChevronRight, Package, FileText, Upload, Save, Pencil, X, Search } from 'lucide-react';
 import { Toaster, toast } from 'sonner';
 import { BOT_TEST_CASES, buildBotTestReport, evaluateBotTestCase } from './lib/botTests';
 import './App.css';
 
 // Jaipur Rugs dashboard
-const CURRENT_BACKEND_URL = 'https://jaipurrugs-whatsapp-backend-2ljzze4kw-qlink149s-projects.vercel.app';
+const CURRENT_BACKEND_URL = 'https://jaipurrugs-whatsapp-backend.vercel.app';
 const BACKEND_URL_ALIASES = {
   'https://jr-bot-backend.vercel.app': CURRENT_BACKEND_URL,
+  'https://jaipurrugs-whatsapp-backend-2ljzze4kw-qlink149s-projects.vercel.app': CURRENT_BACKEND_URL,
 };
 
 function resolveApiUrl() {
@@ -41,30 +42,6 @@ const DEALER_SHOWROOM_LOCATIONS = [
   'Kishangarh', 'Kolkata', 'Raipur', 'Tiruchirapalli', 'Udaipur',
 ];
 const EMPTY_PRODUCT_FORM = { name: '', type: '', category: '', price: '', buy_link: '', description: '', location: '' };
-
-const pdfUrl = (kind, slug) => `${API_URL}/api/media/pdfs/${kind}/${slug}.pdf`;
-const pdfFilename = (item) => `Jaipur Rugs ${item.label}.pdf`.replace(/[^\w .-]+/g, ' ').replace(/\s+/g, ' ').trim();
-const pdfDownloadUrl = (item) => `${pdfUrl(item.kind, item.slug)}?download=1&filename=${encodeURIComponent(pdfFilename(item))}`;
-
-const BROCHURES = [
-  { label: 'Arc Collection',  kind: 'catalogue', slug: 'arc' },
-  { label: 'Quartz',          kind: 'catalogue', slug: 'quartz' },
-  { label: 'Neo Marble',      kind: 'catalogue', slug: 'neo-marble' },
-  { label: 'Semi Precious',   kind: 'catalogue', slug: 'semi-precious' },
-];
-
-const INSTALLATION_MANUALS = [
-  { label: 'Quartz',     kind: 'manual', slug: 'quartz' },
-  { label: 'Neo Marble', kind: 'manual', slug: 'neo-marble' },
-];
-
-const TECHNICAL_SPECS = [
-  { label: 'Quartz — Sheet 1', kind: 'technical-spec', slug: 'quartz-1' },
-  { label: 'Quartz — Sheet 2', kind: 'technical-spec', slug: 'quartz-2' },
-  { label: 'Quartz — Sheet 3', kind: 'technical-spec', slug: 'quartz-3' },
-  { label: 'Quartz — Sheet 4', kind: 'technical-spec', slug: 'quartz-4' },
-  { label: 'Neo Marble',       kind: 'technical-spec', slug: 'neo-marble' },
-];
 
 function buildManualRecSeed({ name, type, category }) {
   const n = (name || '').trim() || 'Product';
@@ -726,30 +703,6 @@ function App() {
           >
             <FileText size={20} />
             <span>Prompt</span>
-          </button>
-          <button
-            data-testid="nav-brochures"
-            className={`nav-item ${activeTab === 'brochures' ? 'active' : ''}`}
-            onClick={() => setActiveTab('brochures')}
-          >
-            <BookOpen size={20} />
-            <span>Brochures</span>
-          </button>
-          <button
-            data-testid="nav-installation"
-            className={`nav-item ${activeTab === 'installation' ? 'active' : ''}`}
-            onClick={() => setActiveTab('installation')}
-          >
-            <Wrench size={20} />
-            <span>Installation</span>
-          </button>
-          <button
-            data-testid="nav-techspecs"
-            className={`nav-item ${activeTab === 'techspecs' ? 'active' : ''}`}
-            onClick={() => setActiveTab('techspecs')}
-          >
-            <ClipboardList size={20} />
-            <span>Tech Specs</span>
           </button>
         </nav>
 
@@ -1547,71 +1500,6 @@ function App() {
           </div>
         )}
 
-        {/* ── Brochures ─────────────────────────────────────────────── */}
-        {activeTab === 'brochures' && (
-          <div className="docs-section">
-            <div className="docs-header">
-              <BookOpen size={22} />
-              <h2>Brochures</h2>
-            </div>
-            <div className="docs-grid">
-              {BROCHURES.map((item) => (
-                <div key={item.slug} className="doc-card">
-                  <div className="doc-card-icon"><FileText size={36} /></div>
-                  <h4 className="doc-card-title">{item.label}</h4>
-                  <div className="doc-card-actions">
-                    <a className="doc-btn" href={pdfUrl(item.kind, item.slug)} target="_blank" rel="noreferrer">View PDF</a>
-                    <a className="doc-btn secondary" href={pdfDownloadUrl(item)} download={pdfFilename(item)}>Download</a>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* ── Installation Manuals ───────────────────────────────────── */}
-        {activeTab === 'installation' && (
-          <div className="docs-section">
-            <div className="docs-header">
-              <Wrench size={22} />
-              <h2>Installation Manuals</h2>
-            </div>
-            <div className="docs-grid">
-              {INSTALLATION_MANUALS.map((item) => (
-                <div key={item.slug} className="doc-card">
-                  <div className="doc-card-icon"><FileText size={36} /></div>
-                  <h4 className="doc-card-title">{item.label}</h4>
-                  <div className="doc-card-actions">
-                    <a className="doc-btn" href={pdfUrl(item.kind, item.slug)} target="_blank" rel="noreferrer">View PDF</a>
-                    <a className="doc-btn secondary" href={pdfDownloadUrl(item)} download={pdfFilename(item)}>Download</a>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* ── Technical Specifications ───────────────────────────────── */}
-        {activeTab === 'techspecs' && (
-          <div className="docs-section">
-            <div className="docs-header">
-              <ClipboardList size={22} />
-              <h2>Technical Specifications</h2>
-            </div>
-            <div className="docs-grid">
-              {TECHNICAL_SPECS.map((item) => (
-                <div key={item.slug} className="doc-card">
-                  <div className="doc-card-icon"><FileText size={36} /></div>
-                  <h4 className="doc-card-title">{item.label}</h4>
-                  <div className="doc-card-actions">
-                    <a className="doc-btn" href={pdfUrl(item.kind, item.slug)} target="_blank" rel="noreferrer">View PDF</a>
-                    <a className="doc-btn secondary" href={pdfDownloadUrl(item)} download={pdfFilename(item)}>Download</a>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
 
       </main>
     </div>
